@@ -17,13 +17,30 @@ export default function Support() {
     document.body.style.overflow = "";
   };
 
-  const handleSendDonation = () => {
-    const subject = encodeURIComponent("Donation Request for BELT");
-    const body = encodeURIComponent(
-      `Dear BELT Team,\n\nI would like to support the Biodiversity and Environment Leadership Trust with a donation.\n\n${donationMessage}\n\nBest regards`
-    );
-    window.location.href = `mailto:envirest.ltd@gmail.com?subject=${subject}&body=${body}`;
-    closeModal();
+  const handleSendDonation = (useGmail = false) => {
+    const subject = "Donation Request for BELT";
+    const body = `Dear BELT Team,
+
+I would like to support the Biodiversity and Environment Leadership Trust with a donation.
+
+${donationMessage}
+
+Best regards`;
+    
+    if (useGmail) {
+      // Open Gmail web interface
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=envirest.ltd@gmail.com&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.open(gmailUrl, '_blank');
+    } else {
+      // Use default email client (mailto)
+      const mailtoLink = `mailto:envirest.ltd@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = mailtoLink;
+    }
+    
+    // Close modal after a short delay
+    setTimeout(() => {
+      closeModal();
+    }, 500);
   };
 
   return (
@@ -297,25 +314,31 @@ export default function Support() {
                 />
               </div>
 
-              <div className="flex flex-col sm:flex-row gap-3 justify-end">
+              <div className="flex flex-col gap-3">
                 <button
                   type="button"
-                  onClick={closeModal}
-                  className="px-5 py-2.5 rounded-full border-2 border-slate-300 text-[#525866] hover:bg-slate-100 text-sm font-semibold transition"
+                  onClick={() => handleSendDonation(true)}
+                  className="w-full px-5 py-3 rounded-full bg-[#66CC00] hover:bg-[#5BB819] text-white text-sm font-semibold transition inline-flex items-center justify-center gap-2"
                 >
-                  Cancel
+                  <svg
+                    className="w-5 h-5"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/>
+                  </svg>
+                  <span>Send via Gmail</span>
                 </button>
                 <button
                   type="button"
-                  onClick={handleSendDonation}
-                  className="px-5 py-2.5 rounded-full bg-[#66CC00] hover:bg-[#5BB819] text-white text-sm font-semibold transition inline-flex items-center justify-center gap-2"
+                  onClick={() => handleSendDonation(false)}
+                  className="w-full px-5 py-3 rounded-full border-2 border-[#66CC00] text-[#66CC00] hover:bg-[#66CC00] hover:text-white text-sm font-semibold transition inline-flex items-center justify-center gap-2"
                 >
-                  <span>Send Request</span>
                   <svg
-                    className="w-4 h-4"
+                    className="w-5 h-5"
                     fill="none"
                     stroke="currentColor"
-                    strokeWidth="2.5"
+                    strokeWidth="2"
                     viewBox="0 0 24 24"
                   >
                     <path
@@ -324,6 +347,14 @@ export default function Support() {
                       d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
                     />
                   </svg>
+                  <span>Use My Email App</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={closeModal}
+                  className="w-full px-5 py-2.5 rounded-full text-[#525866] hover:bg-slate-100 text-sm font-semibold transition"
+                >
+                  Cancel
                 </button>
               </div>
             </div>
