@@ -127,8 +127,14 @@ Best regards`;
                     <p className="font-body text-[#525866] text-[13.5px] leading-relaxed mb-4">
                       Interested in supporting us through equipment donations, partnerships, volunteer opportunities, or other means? We welcome all forms of support that align with our mission.
                     </p>
-                    <a
-                      href="mailto:envirest.ltd@gmail.com"
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const subject = "Inquiry to BELT";
+                        const body = "Dear BELT Team,\n\nI would like to get in touch regarding:\n\n";
+                        const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=envirest.ltd@gmail.com&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+                        window.open(gmailUrl, '_blank');
+                      }}
                       className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border-2 border-[#1B1446] hover:bg-[#1B1446] text-[#1B1446] hover:text-white text-sm font-semibold transition-all"
                     >
                       <span>Contact Us</span>
@@ -145,7 +151,7 @@ Best regards`;
                           d="M13 7l5 5m0 0l-5 5m5-5H6"
                         />
                       </svg>
-                    </a>
+                    </button>
                   </div>
                 </div>
               </div>
