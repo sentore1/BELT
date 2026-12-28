@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    color: #1B1446;
+    background-color: #FFFFFF;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer utilities {
+  /* Section underline bar matching reference design */
+  .section-underline {
+    @apply inline-block relative pb-2.5;
+  }
+  
+  .section-underline::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 3.5px;
+    background-color: #66CC00;
+    border-radius: 999px;
+  }
+
+  /* Diagonal geometric watermark stripes inside the pastel green Impact Card */
+  .impact-stripes {
+    @apply relative overflow-hidden;
+  }
+  
+  .impact-stripes::before,
+  .impact-stripes::after {
+    content: '';
+    position: absolute;
+    top: -25%;
+    width: 92px;
+    height: 165%;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(182, 224, 150, 0.45) 100%);
+    transform: rotate(24deg);
+    pointer-events: none;
+    z-index: 0;
+  }
+  
+  .impact-stripes::before {
+    right: 21%;
+  }
+  
+  .impact-stripes::after {
+    right: 9%;
+  }
+
+  /* Smooth image fade transition for interactive Areas of Intervention */
+  .fade-image {
+    @apply transition-opacity duration-[350ms] ease-in-out;
+  }
+  
+  .fade-image.updating {
+    @apply opacity-35 scale-[1.015];
+  }
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F5F7FA;
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #66CC00;
+  border-radius: 8px;
+  border: 2px solid #F5F7FA;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #5BB819;
+}
+
+::selection {
+  background-color: #D9F0C7;
+  color: #1B1446;
+}
